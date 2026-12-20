@@ -371,7 +371,7 @@ class Daemon {
     ep_add(ctl_conn_.get(), &ctl_conn_, EPOLLIN);
   }
 
-  // The connection is the bridge session: its close, however it happens, ends the bridge. A "return" line — the client relaying a pop (the Shield tile's pop-stack entry sends it SIGUSR1) — requests the TV back; the bridge still ends only when the TV is observed back on k1 (see handle_cec), which also covers it being switched back by any other means. Each request is one announcement; no blind retry.
+  // The connection is the bridge session: its close, however it happens, ends the bridge. A "return" line — the client relaying a pop (the Shield tile's pop-stack entry sends it SIGUSR1) — requests the TV back; the bridge still ends when the TV is observed back on k1 (see handle_cec), which also covers it being switched back by any other means, or when CEC becomes unavailable. Return requests are retried on the bridge timer until completion.
   void handle_ctl_data() {
     char buf[64];
     ssize_t n = ::read(ctl_conn_.get(), buf, sizeof buf - 1);
