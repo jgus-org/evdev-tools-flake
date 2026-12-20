@@ -1,4 +1,4 @@
-// evdev-bridge: holds a bridge session open on the interposer's control socket for the life of the process; the interposer switches the TV to the target and forwards local input to it as CEC user-control commands until this process exits. SIGUSR1 (the Shield tile's pop-stack entry) relays a pop: it sends "return" to ask the interposer to switch the TV back, but the session still ends only when the interposer reports "done", after the TV returns or CEC becomes unavailable.
+// evdev-bridge: holds a bridge session open on the interposer's control socket for the life of the process; the interposer switches the TV to the target and forwards local input to it as CEC user-control commands until this process exits. SIGUSR1 (the Shield tile's pop-stack entry) relays a pop: it sends "return" to ask the interposer to switch the TV back, but the session also ends when the interposer reports "done", when a termination signal or socket error ends the client loop, or when the interposer closes the socket.
 
 #include <poll.h>
 #include <sys/socket.h>
