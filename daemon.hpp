@@ -1,4 +1,4 @@
-// The interposer daemon: presents virtual keyboard/pointer devices over grabbed evdev devices, gates all local input on the TV's CEC state, parks the cursor on non-pointer input, and fires a pop-one-level command from a key or pad chord. While gated, the pop gesture is the only input acted on: it wakes the TV and claims its input.
+// The interposer daemon: presents virtual keyboard/pointer devices over grabbed evdev devices, gates local input on the TV's CEC state, parks the cursor on non-pointer input, and handles pop commands. While gated, configured pop keys and pad chords wake the TV; other input is dropped except for volume commands from interposed keyboard input when a configured audio system, volume socket, or CEC is available.
 
 #pragma once
 
@@ -28,7 +28,7 @@ struct Config {
   std::string cec_osd_name;    // OSD name for the daemon's logical-address claim; empty leaves claiming to others
   std::string control_socket;  // bridge-session control socket path; empty disables it
   std::string
-      volume_socket;  // unix datagram sink taking volume commands ("up" | "down" | "mute") while no audio system is on the bus; empty keeps volume on CEC toward the TV
+      volume_socket;  // unix datagram sink for volume commands when no audio system is on the bus; CEC fallback is used only when it can send
 };
 
 void run(const Config& cfg);
